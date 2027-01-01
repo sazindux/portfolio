@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sasindu — Projects &amp; Open Source</title>
+  <meta name="description" content="Official portfolio of Sasindu (@sazindux) — Telegram bots, serverless web apps, Chrome extensions, and desktop utilities." />
+  <meta property="og:title" content="Sasindu — Projects & Portfolio" />
+  <meta property="og:description" content="Explore Telegram bots, desktop utilities, Chrome extensions, and serverless web apps built by Sasindu (@sazindu)." />
+  <meta property="og:image" content="https://i.ibb.co/1YJyp4XX/file-1829.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Rounded-square SVG fallback favicon (upgraded dynamically to rounded-corner DP PNG via Canvas) -->
+  <link
+    id="dynamicFavicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DC2626'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='700' font-size='34' fill='%2309090B'%3ES%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Sleek 8px theme-adaptive scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a1a1aa;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #27272a;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(161, 161, 170, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(161, 161, 170, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .card-surface {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  background-color 0.2s ease;
+    }
+    .dark .card-surface {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+    .card-surface:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-panel {
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-visible {
+      animation: toastIn 0.18s ease forwards;
+    }
+
+    /* Clean GPU-accelerated entrance & scroll animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% {
+        opacity: 0.75;
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.03);
+      }
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .moving-gradient-text {
+      background-image: linear-gradient(90deg, #2563eb, #6366f1, #e11d48, #0284c7, #2563eb);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 7s ease-in-out infinite;
+    }
+    .dark .moving-gradient-text {
+      background-image: linear-gradient(90deg, #60a5fa, #a78bfa, #fb7185, #38bdf8, #60a5fa);
+      background-size: 260% auto;
+    }
+
+    .ambient-glow {
+      animation: ambientFloat 9s ease-in-out infinite;
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.05s; }
+    .hero-delay-2 { animation-delay: 0.12s; }
+    .hero-delay-3 { animation-delay: 0.19s; }
+    .hero-delay-4 { animation-delay: 0.26s; }
+    .hero-delay-card { animation-delay: 0.18s; }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-stagger {
+      opacity: 0;
+      animation: fadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle Linear-style pointer spotlight on cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(113, 113, 122, 0.09),
+        transparent 70%
+      );
+    }
+    .dark .spotlight-card::before {
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.055),
+        transparent 70%
+      );
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Tactile press feedback */
+    .btn-press {
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.18s ease,
+                  border-color 0.18s ease,
+                  color 0.18s ease;
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-anim,
+      .card-stagger,
+      .ambient-glow,
+      .moving-gradient-text,
+      .modal-panel,
+      .toast-visible {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .card-surface:hover,
+      .btn-press:active {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#FAFAFA] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-900">
+  <!-- Subtle ambient radial highlight -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[360px] -z-10 overflow-hidden">
+    <div class="ambient-glow mx-auto h-full max-w-4xl bg-gradient-to-b from-zinc-400/[0.08] via-zinc-300/[0.03] to-transparent blur-3xl dark:from-white/[0.04] dark:via-red-500/[0.025]"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAFAFA]/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#09090B]/80">
+    <div id="scrollProgress" class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-zinc-900/60 transition-transform duration-75 dark:bg-white/60"></div>
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="relative h-8 w-8 overflow-hidden rounded-lg ring-1 ring-zinc-300 dark:ring-zinc-700/80">
+          <img
+            src="https://i.ibb.co/1YJyp4XX/file-1829.jpg"
+            alt="Sasindu"
+            referrerpolicy="no-referrer"
+            class="h-full w-full object-cover"
+            id="navAvatarImg"
+          />
+          <span id="navAvatarFallback" class="hidden h-full w-full items-center justify-center bg-red-600 text-xs font-bold text-white">S</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-white">Sasindu</span>
+          <span class="hidden font-mono text-[11px] text-zinc-400 sm:inline dark:text-zinc-500">@sazindux</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+        <a href="#projects" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white">Projects</a>
+        <a href="#github" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white">GitHub</a>
+        <a href="#channels" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white">Channels</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="https://t.me/sazindu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+        >
+          <i data-lucide="send" class="h-3.5 w-3.5 text-sky-500"></i>
+          <span>@sazindu</span>
+        </a>
+
+        <a
+          href="https://github.com/sazindux"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+        >
+          <i data-lucide="github" class="h-3.5 w-3.5"></i>
+          <span>GitHub</span>
+        </a>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white"
+        >
+          <i data-lucide="sun" class="h-4 w-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="h-4 w-4 block dark:hidden"></i>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition hover:text-zinc-900 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+        >
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-zinc-200 bg-[#FAFAFA] px-4 py-3 md:hidden dark:border-zinc-800 dark:bg-[#09090B]">
+      <div class="flex flex-col gap-1">
+        <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Projects</a>
+        <a href="#github" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70">GitHub</a>
+        <a href="#channels" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Channels</a>
+        <div class="mt-2 flex gap-2 border-t border-zinc-200 pt-2 dark:border-zinc-800">
+          <a href="https://t.me/sazindu" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-lg border border-zinc-200 bg-white py-2 text-center text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">Telegram</a>
+          <a href="https://github.com/sazindux" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-lg border border-zinc-200 bg-white py-2 text-center text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Hero Section -->
+    <section class="relative py-14 sm:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="hero-anim hero-delay-1 mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>Open Source Developer</span>
+            <span class="text-zinc-300 dark:text-zinc-700">/</span>
+            <span class="font-mono text-[11px] text-zinc-700 dark:text-zinc-300">Bots · Desktop · Web</span>
+          </div>
+
+          <h1 class="hero-anim hero-delay-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.1] dark:text-white">
+            Building fast, useful
+            <span class="moving-gradient-text">Telegram bots, desktop tools &amp; web apps.</span>
+          </h1>
+
+          <p class="hero-anim hero-delay-3 mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-[17px] dark:text-zinc-400">
+            I'm <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Sasindu</strong> — building lightweight serverless web tools, cross-platform desktop utilities, Chrome extensions, and everyday Telegram bots.
+          </p>
+
+          <div class="hero-anim hero-delay-4 mt-7 flex flex-wrap items-center gap-2.5">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              <span>Explore Projects</span>
+              <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+
+            <a
+              href="https://github.com/sazindux"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80"
+            >
+              <i data-lucide="github" class="h-4 w-4"></i>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://t.me/sazindu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80"
+            >
+              <i data-lucide="send" class="h-4 w-4 text-sky-500"></i>
+              <span>Telegram</span>
+            </a>
+
+            <button
+              id="copyProfileBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white"
+            >
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Card with Rounded-Square Avatar -->
+        <div class="lg:col-span-4">
+          <div class="hero-anim hero-delay-card card-surface spotlight-card relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-[#111114]">
+            <div class="bg-dot-grid pointer-events-none absolute inset-0 opacity-60"></div>
+            <div class="relative flex flex-col items-center text-center">
+              <div class="relative h-24 w-24 rounded-2xl p-1 ring-1 ring-zinc-200 bg-white shadow-sm dark:bg-zinc-900 dark:ring-zinc-700/80">
+                <img
+                  src="https://i.ibb.co/1YJyp4XX/file-1829.jpg"
+                  alt="Sasindu Profile Picture"
+                  referrerpolicy="no-referrer"
+                  id="heroAvatarImg"
+                  class="h-full w-full rounded-xl object-cover"
+                />
+                <div
+                  id="heroAvatarFallback"
+                  class="hidden h-full w-full items-center justify-center rounded-xl bg-red-600 text-3xl font-bold text-white"
+                >S</div>
+                <span
+                  title="Active"
+                  class="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#111114]"
+                ></span>
+              </div>
+
+              <h2 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900 dark:text-white">Sasindu</h2>
+              <p class="mt-0.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">@sazindux · @sazindu</p>
+
+              <div class="mt-5 grid w-full grid-cols-3 divide-x divide-zinc-200 rounded-xl border border-zinc-200/80 bg-[#FAFAFA] py-3 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#09090B]/80">
+                <div class="px-2">
+                  <div id="statProjects" class="font-mono text-base font-semibold text-zinc-900 dark:text-white">13</div>
+                  <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Projects</div>
+                </div>
+                <div class="px-2">
+                  <div id="statBots" class="font-mono text-base font-semibold text-zinc-900 dark:text-white">8</div>
+                  <div class="text-[11px] text-zinc-500 dark:text-zinc-400">TG Bots</div>
+                </div>
+                <div class="px-2">
+                  <div id="statLiveRepos" class="font-mono text-base font-semibold text-zinc-900 dark:text-white">3</div>
+                  <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Pinned Repos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal-section scroll-mt-20 py-10">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Directory</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">Projects</h2>
+        </div>
+
+        <!-- Live Search -->
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
+          <input
+            id="projectSearch"
+            type="text"
+            placeholder="Search projects, bots, tools..."
+            class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-9 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-400/15 dark:border-zinc-800 dark:bg-[#111114] dark:text-white dark:placeholder-zinc-500 dark:focus:border-zinc-600"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+          >
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category"></div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden mt-8 rounded-2xl border border-dashed border-zinc-300 bg-white/50 p-10 text-center dark:border-zinc-800 dark:bg-[#111114]/50">
+        <i data-lucide="folder-search" class="mx-auto h-7 w-7 text-zinc-400"></i>
+        <p class="mt-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">No projects match your filter.</p>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Pinned GitHub Repositories Section (@sazindux — Pinned 6 Only) -->
+    <section id="github" class="reveal-section scroll-mt-20 py-10">
+      <div class="card-surface rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 dark:border-zinc-800 dark:bg-[#111114]">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Open Source</p>
+              <span id="githubSyncBadge" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                Syncing...
+              </span>
+            </div>
+            <h2 class="mt-1 text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-white">Pinned Repositories</h2>
+            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Only the pinned repositories from <span class="font-mono text-zinc-700 dark:text-zinc-300">@sazindux</span> (up to 6).</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a
+              href="https://github.com/sazindux?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-[#FAFAFA] px-3.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-300 dark:hover:border-zinc-700"
+            >
+              <i data-lucide="github" class="h-3.5 w-3.5"></i>
+              <span>View All</span>
+            </a>
+
+            <button
+              id="refreshGithubBtn"
+              type="button"
+              aria-label="Refresh pinned GitHub repositories"
+              class="inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-[#FAFAFA] px-3.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-300 dark:hover:border-zinc-700"
+            >
+              <i data-lucide="refresh-cw" id="refreshIcon" class="h-3.5 w-3.5"></i>
+              <span>Sync</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="githubReposGrid" class="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Community & Channels Section -->
+    <section id="channels" class="reveal-section scroll-mt-20 py-10 pb-16">
+      <div>
+        <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Community &amp; Guides</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Telegram Channels</h2>
+      </div>
+
+      <div id="channelsGrid" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200/80 bg-white/60 dark:border-zinc-800/80 dark:bg-[#0B0B0E]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-7 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-2.5 text-sm text-zinc-500 dark:text-zinc-400">
+        <span class="font-semibold text-zinc-900 dark:text-white">Sasindu</span>
+        <span class="text-zinc-300 dark:text-zinc-700">·</span>
+        <span class="font-mono text-xs">Hosted on Cloudflare Pages</span>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs font-medium">
+        <a href="https://github.com/sazindux" target="_blank" rel="noopener noreferrer" class="text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">GitHub</a>
+        <a href="https://t.me/sazindu" target="_blank" rel="noopener noreferrer" class="text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Telegram</a>
+        <a href="#top" class="inline-flex items-center gap-1 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
+          <span>Top</span>
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+    <div class="modal-panel relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl sm:p-7 dark:border-zinc-800 dark:bg-[#111114]">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCategory" class="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"></span>
+            <span id="modalBadge" class="rounded-md border border-zinc-200 px-2 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"></span>
+          </div>
+          <h3 id="modalTitle" class="mt-2.5 text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-white"></h3>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close project details"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+        >
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <p id="modalSummary" class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"></p>
+
+      <div class="mt-6">
+        <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tags &amp; Tech</h4>
+        <div id="modalStack" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="modalActions" class="mt-7 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg dark:border-zinc-700 dark:bg-zinc-800"
+  >
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ROUNDED-CORNER TAB FAVICON (LIKE CLOUDFLARE SQUIRCLE)
+    // =========================================================================
+    function applyRoundedFavicon(imageUrl) {
+      const link = document.getElementById('dynamicFavicon');
+      if (!link) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => {
+        try {
+          const size = 64;
+          const radius = 16; // 25% squircle radius matching Cloudflare's tab icon
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.beginPath();
+          ctx.moveTo(radius, 0);
+          ctx.lineTo(size - radius, 0);
+          ctx.quadraticCurveTo(size, 0, size, radius);
+          ctx.lineTo(size, size - radius);
+          ctx.quadraticCurveTo(size, size, size - radius, size);
+          ctx.lineTo(radius, size);
+          ctx.quadraticCurveTo(0, size, 0, size - radius);
+          ctx.lineTo(0, radius);
+          ctx.quadraticCurveTo(0, 0, radius, 0);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(img, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL('image/png');
+          link.type = 'image/png';
+          link.href = dataUrl;
+        } catch (_) {
+          // Keep crisp rounded-square SVG fallback if CORS blocks canvas export
+        }
+      };
+      img.src = imageUrl;
+    }
+
+    // =========================================================================
+    // STRICTLY VERIFIED PROJECTS FROM SASINDU'S EXPORTED HTML
+    // Every icon name below is verified for Lucide v0.460.0
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: 'folio-md',
+        name: 'Folio',
+        category: 'Web App',
+        badge: 'Local-First',
+        tagline: 'Local-first, 100% client-side Markdown workspace, live previewer, and publication-grade vector PDF exporter — with GFM, split & focus view, live outline, and zero sign-up.',
+        tags: ['Markdown', 'Vector PDF', 'Local-First', 'DOMPurify'],
+        url: 'https://folio-md.pages.dev/',
+        actionLabel: 'Open App',
+        actionIcon: 'external-link',
+        icon: 'file-text'
+      },
+      {
+        id: 'tgdrop',
+        name: 'TGDrop',
+        category: 'Desktop',
+        badge: 'v1.1.0',
+        tagline: 'Portable, cross-platform Telegram Media Downloader built with Python 3.13, Telethon, cryptg, and PySide6-Essentials.',
+        tags: ['Python 3.13', 'Telethon', 'cryptg', 'PySide6'],
+        url: 'https://github.com/sazindux/TG-Downloader',
+        actionLabel: 'GitHub',
+        actionIcon: 'github',
+        icon: 'download'
+      },
+      {
+        id: 'audiomask-pro',
+        name: 'AudioMask Pro',
+        category: 'Desktop',
+        badge: 'v1.1.0 · Win',
+        tagline: 'High-performance standalone Windows desktop application for audio DSP manipulation and Content ID bypass.',
+        tags: ['Windows', 'Audio DSP', 'Standalone'],
+        url: 'https://github.com/sazindux/AudioMask-CopyrigRemover-Audio/releases',
+        actionLabel: 'Release',
+        actionIcon: 'github',
+        icon: 'audio-waveform'
+      },
+      {
+        id: 'web-scrollshot',
+        name: 'Web-ScrollShot Extension',
+        category: 'Extension',
+        badge: 'Chrome',
+        tagline: 'Capture More. Edit Better. An advanced Chrome extension for capturing full-page and custom-area screenshots with built-in editing tools.',
+        tags: ['Chrome Extension', 'Full-Page', 'Editor'],
+        url: 'https://github.com/sazindux/Web-ScrollShot/releases',
+        actionLabel: 'Release',
+        actionIcon: 'github',
+        icon: 'camera'
+      },
+      {
+        id: 'git-manager',
+        name: 'Git Manager',
+        category: 'Web App',
+        badge: 'Serverless',
+        tagline: 'Bulk-manage your GitHub repositories from a single page — 100% serverless and stateless with Vercel static hosting + one Hono Node function.',
+        tags: ['Vercel', 'Hono', 'Stateless', 'GitHub API'],
+        url: 'https://gitmanage.vercel.app/',
+        actionLabel: 'Open App',
+        actionIcon: 'external-link',
+        icon: 'git-branch'
+      },
+      {
+        id: 'poztly-bot',
+        name: 'Poztly Bot',
+        category: 'Telegram Bot',
+        badge: '@poztlyBot',
+        tagline: 'The ultimate Telegram Rich Post Editor. Create visually stunning posts via our Web App and publish them seamlessly to your channels.',
+        tags: ['Telegram Bot', 'Web App', 'Post Editor'],
+        url: 'https://t.me/poztlyBot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'pen-line'
+      },
+      {
+        id: 'all-file-converter',
+        name: 'All File Converter',
+        category: 'Telegram Bot',
+        badge: '@FileConvertxbot',
+        tagline: 'Instant zero-command converter for video, GIF, audio, voice, images, stickers, PDF, and Office files (up to 20 MB).',
+        tags: ['Telegram Bot', 'Converter', 'Zero-Command'],
+        url: 'https://t.me/FileConvertxbot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'repeat'
+      },
+      {
+        id: 'ezy-search',
+        name: 'Ezy Search',
+        category: 'Telegram Bot',
+        badge: '@ezysearchxbot',
+        tagline: 'Discover channels, groups, and bots with a simple keyword search powered by 4,400K+ indexed records.',
+        tags: ['Telegram Bot', 'Search', '4.4M+ Index'],
+        url: 'https://t.me/ezysearchxbot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'search'
+      },
+      {
+        id: 'tg-searchify',
+        name: 'TG Searchify',
+        category: 'Telegram Bot',
+        badge: '@tgsearchifybot',
+        tagline: 'Search Telegram channels, groups, and bots quickly from inside Telegram.',
+        tags: ['Telegram Bot', 'Discovery', 'Search'],
+        url: 'https://t.me/tgsearchifybot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'compass'
+      },
+      {
+        id: 'image-hosting-robot',
+        name: 'Image Hosting Robot',
+        category: 'Telegram Bot',
+        badge: '@image_hostingrobot',
+        tagline: 'A simple, fast, and lightweight image hosting tool. Upload your images for free and effortlessly generate shareable direct links.',
+        tags: ['Telegram Bot', 'Image Hosting', 'Direct Links'],
+        url: 'https://t.me/image_hostingrobot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'image'
+      },
+      {
+        id: 'tranzlating-bot',
+        name: 'Tranzlating Bot',
+        category: 'Telegram Bot',
+        badge: '@tranzlatingbot',
+        tagline: 'Break language barriers without leaving your chat. Use inline mode to auto-detect and instantly translate messages into multiple languages.',
+        tags: ['Telegram Bot', 'Inline Mode', 'Translator'],
+        url: 'https://t.me/tranzlatingbot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'languages'
+      },
+      {
+        id: 'tinylink-p2bot',
+        name: 'TinyLink P2Bot',
+        category: 'Telegram Bot',
+        badge: '@TinyLink_P2Bot',
+        tagline: 'Send any long URL, and it instantly replies with a short, shareable link.',
+        tags: ['Telegram Bot', 'URL Shortener', 'Utility'],
+        url: 'https://t.me/TinyLink_P2Bot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'link-2'
+      },
+      {
+        id: 'id-info-hub-bot',
+        name: 'ID Info Hub Bot',
+        category: 'Telegram Bot',
+        badge: '@IDInfoHubBot',
+        tagline: 'Get Telegram IDs quickly and easily. Send or forward users, chats, messages, files, or stickers to reveal their ID instantly.',
+        tags: ['Telegram Bot', 'ID Lookup', 'Utility'],
+        url: 'https://t.me/IDInfoHubBot',
+        actionLabel: 'Open Bot',
+        actionIcon: 'send',
+        icon: 'fingerprint'
+      }
+    ];
+
+    const CHANNELS = [
+      {
+        name: 'AI Sinhala',
+        handle: '@aisinhala',
+        description: 'Get the latest global updates and breakthroughs in Artificial Intelligence (AI) delivered in Sinhala. Join for the latest tech news.',
+        url: 'https://t.me/aisinhala',
+        icon: 'sparkles'
+      },
+      {
+        name: 'Ezy Bots',
+        handle: '@ezybots',
+        description: 'Your complete, step-by-step guide to building simple serverless Telegram bots from scratch.',
+        url: 'https://t.me/ezybots',
+        icon: 'bot'
+      }
+    ];
+
+    // Public-only fallback repos strictly from the uploaded HTML
+    const FALLBACK_PUBLIC_REPOS = [
+      {
+        name: 'TG-Downloader',
+        description: 'TGDrop v1.1.0 — Portable, cross-platform Telegram Media Downloader built with Python 3.13, Telethon, cryptg, and PySide6-Essentials.',
+        language: 'Python',
+        html_url: 'https://github.com/sazindux/TG-Downloader',
+        stargazers_count: null,
+        updated_at: '2026-12-17T00:00:00Z'
+      },
+      {
+        name: 'AudioMask-CopyrigRemover-Audio',
+        description: 'AudioMask Pro v1.1.0 — High-performance standalone Windows desktop application for audio DSP manipulation and Content ID bypass.',
+        language: 'Python',
+        html_url: 'https://github.com/sazindux/AudioMask-CopyrigRemover-Audio/releases',
+        stargazers_count: null,
+        updated_at: '2026-10-04T00:00:00Z'
+      },
+      {
+        name: 'Web-ScrollShot',
+        description: 'Capture More. Edit Better. Advanced Chrome extension for capturing full-page and custom-area screenshots with powerful editing tools.',
+        language: 'JavaScript',
+        html_url: 'https://github.com/sazindux/Web-ScrollShot/releases',
+        stargazers_count: null,
+        updated_at: '2026-10-04T00:00:00Z'
+      }
+    ];
+
+    const LANG_COLORS = {
+      Python: '#3572A5',
+      JavaScript: '#f1e05a',
+      TypeScript: '#3178c6',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      Rust: '#dea584',
+      Kotlin: '#A97BFF',
+      Shell: '#89e051'
+    };
+
+    const CATEGORIES = ['All', 'Telegram Bot', 'Desktop', 'Web App', 'Extension'];
+
+    const state = {
+      category: 'All',
+      search: '',
+      selectedProjectId: null
+    };
+
+    // =========================================================================
+    // THEME HANDLING
+    // =========================================================================
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('sasindu_portfolio_theme');
+      } catch (_) {}
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('sasindu_portfolio_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // AVATAR FALLBACKS
+    // =========================================================================
+    function setupAvatarFallback(imgId, fallbackId) {
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fallbackId);
+      if (!img || !fb) return;
+      img.addEventListener('error', () => {
+        img.classList.add('hidden');
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      });
+    }
+
+    // =========================================================================
+    // TOAST & CLIPBOARD
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex', 'toast-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex', 'toast-visible');
+      }, 2400);
+    }
+
+    async function copyText(str, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(str);
+          showToast(label || 'Copied to clipboard');
+          return;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || 'Copied to clipboard');
+      } catch (_) {
+        showToast('Could not copy automatically');
+      }
+    }
+
+    // =========================================================================
+    // PROJECTS RENDER & FILTERING
+    // =========================================================================
+    function getFilteredProjects() {
+      const q = state.search.trim().toLowerCase();
+      return PROJECTS.filter((p) => {
+        const catMatch = state.category === 'All' || p.category === state.category;
+        if (!catMatch) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.tagline.toLowerCase().includes(q) ||
+          p.badge.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      if (!container) return;
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const count = cat === 'All'
+          ? PROJECTS.length
+          : PROJECTS.filter((p) => p.category === cat).length;
+        const active = state.category === cat;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition dark:bg-white dark:text-zinc-950'
+          : 'inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white';
+
+        btn.innerHTML = `<span>${cat}</span><span class="font-mono text-[10px] ${active ? 'opacity-70' : 'text-zinc-400 dark:text-zinc-500'}">${count}</span>`;
+        btn.addEventListener('click', () => {
+          state.category = cat;
+          renderCategoryFilters();
+          renderProjects();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const empty = document.getElementById('emptyState');
+      if (!grid || !empty) return;
+
+      const list = getFilteredProjects();
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.forEach((p, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card-surface spotlight-card card-stagger group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/90 dark:bg-[#111114] dark:hover:border-zinc-700';
+        card.style.animationDelay = `${Math.min(idx * 35, 280)}ms`;
+
+        const tagsHtml = p.tags
+          .map((tag) => `<span class="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-400">${tag}</span>`)
+          .join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                  <i data-lucide="${p.icon}" class="h-4 w-4"></i>
+                </div>
+                <span class="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400">${p.category}</span>
+              </div>
+              <span class="rounded-md border border-zinc-200/80 bg-[#FAFAFA] px-2 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-400">${p.badge}</span>
+            </div>
+
+            <h3 class="mt-4 text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-white">${p.name}</h3>
+            <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">${p.tagline}</p>
+
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              ${tagsHtml}
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-zinc-100 pt-3.5 dark:border-zinc-800/80">
+            <button
+              type="button"
+              data-open-project="${p.id}"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            >
+              <span>Details</span>
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 opacity-70"></i>
+            </button>
+
+            <a
+              href="${p.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-zinc-950"
+            >
+              <i data-lucide="${p.actionIcon}" class="h-3.5 w-3.5"></i>
+              <span>${p.actionLabel}</span>
+            </a>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-open-project]').forEach((btn) => {
+        btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-open-project')));
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // PROJECT DETAIL MODAL
+    // =========================================================================
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId);
+      if (!p) return;
+
+      state.selectedProjectId = projectId;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalBadge').textContent = p.badge;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalSummary').textContent = p.tagline;
+
+      document.getElementById('modalStack').innerHTML = p.tags
+        .map((s) => `<span class="rounded-md bg-zinc-100 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">${s}</span>`)
+        .join('');
+
+      const actionsEl = document.getElementById('modalActions');
+      actionsEl.innerHTML = '';
+
+      const primaryBtn = document.createElement('a');
+      primaryBtn.href = p.url;
+      primaryBtn.target = '_blank';
+      primaryBtn.rel = 'noopener noreferrer';
+      primaryBtn.className = 'inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200';
+      primaryBtn.innerHTML = `<i data-lucide="${p.actionIcon}" class="h-3.5 w-3.5"></i><span>${p.actionLabel}</span>`;
+      actionsEl.appendChild(primaryBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700';
+      copyBtn.innerHTML = '<i data-lucide="copy" class="h-3.5 w-3.5"></i><span>Copy Link</span>';
+      copyBtn.addEventListener('click', () => copyText(p.url, `Copied ${p.name} link`));
+      actionsEl.appendChild(copyBtn);
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      state.selectedProjectId = null;
+    }
+
+    // =========================================================================
+    // CHANNELS RENDER
+    // =========================================================================
+    function renderChannels() {
+      const grid = document.getElementById('channelsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = CHANNELS.map((c) => `
+        <a
+          href="${c.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card-surface spotlight-card group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/90 dark:bg-[#111114] dark:hover:border-zinc-700"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                  <i data-lucide="${c.icon}" class="h-4 w-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-[15px] font-semibold text-zinc-900 dark:text-white">${c.name}</h3>
+                  <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">${c.handle}</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="h-4 w-4 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:group-hover:text-white"></i>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">${c.description}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // =========================================================================
+    // LIVE PINNED GITHUB REPOSITORIES SYNC (@sazindux — PINNED 6 ONLY)
+    // =========================================================================
+    const PINNED_CACHE_KEY = 'sasindu_pinned_repos_v1';
+    const PINNED_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes local cache
+
+    function renderGithubRepos(repos, isLive) {
+      const grid = document.getElementById('githubReposGrid');
+      const badge = document.getElementById('githubSyncBadge');
+      const statEl = document.getElementById('statLiveRepos');
+      if (!grid || !badge) return;
+
+      const pinned = (repos || []).slice(0, 6);
+
+      if (isLive) {
+        badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Pinned · Live';
+        if (statEl) statEl.textContent = String(pinned.length);
+      } else {
+        badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span>Pinned Snapshot';
+        if (statEl) statEl.textContent = String(pinned.length);
+      }
+
+      if (pinned.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-sm text-zinc-500 dark:text-zinc-400">No pinned repositories found.</p>';
+        return;
+      }
+
+      grid.innerHTML = pinned.map((r, idx) => {
+        const lang = r.language || 'Code';
+        const dotColor = r.languageColor || LANG_COLORS[lang] || '#71717a';
+        const repoUrl = r.html_url || `https://github.com/${encodeURIComponent(r.author || 'sazindux')}/${encodeURIComponent(r.name)}`;
+        const starCount = typeof r.stars === 'number' ? r.stars : (typeof r.stargazers_count === 'number' ? r.stargazers_count : null);
+        const forkCount = typeof r.forks === 'number' ? r.forks : null;
+        const starsHtml = starCount !== null
+          ? `<span class="inline-flex items-center gap-1"><i data-lucide="star" class="h-3 w-3"></i>${starCount}</span>`
+          : '';
+        const forksHtml = forkCount !== null
+          ? `<span class="inline-flex items-center gap-1"><i data-lucide="git-fork" class="h-3 w-3"></i>${forkCount}</span>`
+          : '';
+
+        return `
+          <a
+            href="${repoUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="animation-delay: ${Math.min(idx * 45, 240)}ms"
+            class="card-surface spotlight-card card-stagger group flex flex-col justify-between rounded-xl border border-zinc-200 bg-[#FAFAFA] p-4 hover:border-zinc-300 hover:bg-white dark:border-zinc-800/80 dark:bg-[#09090B]/70 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/70"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <i data-lucide="pin" class="h-3 w-3 shrink-0 text-zinc-400"></i>
+                  <span class="truncate font-mono text-sm font-semibold text-zinc-900 dark:text-white">${r.name}</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:group-hover:text-white"></i>
+              </div>
+              <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                ${r.description || 'Pinned repository on GitHub.'}
+              </p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full" style="background-color: ${dotColor};"></span>
+                <span>${lang}</span>
+              </span>
+              <div class="flex items-center gap-3">
+                ${starsHtml}
+                ${forksHtml}
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function fetchPinnedGithubRepos(forceRefresh = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      if (!forceRefresh) {
+        try {
+          const raw = localStorage.getItem(PINNED_CACHE_KEY);
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (cached && Array.isArray(cached.repos) && cached.repos.length > 0 && (Date.now() - cached.ts) < PINNED_CACHE_TTL_MS) {
+              renderGithubRepos(cached.repos.slice(0, 6), true);
+              if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const res = await fetch('https://pinned.berrysauce.dev/get/sazindux');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error('Empty pinned list');
+        const pinnedSix = data.slice(0, 6);
+        try {
+          localStorage.setItem(PINNED_CACHE_KEY, JSON.stringify({ ts: Date.now(), repos: pinnedSix }));
+        } catch (_) {}
+        renderGithubRepos(pinnedSix, true);
+        if (forceRefresh) showToast('Synced pinned repos from @sazindux');
+      } catch (_) {
+        renderGithubRepos(FALLBACK_PUBLIC_REPOS.slice(0, 6), false);
+        if (forceRefresh) showToast('Showing pinned snapshot');
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+      }
+    }
+
+    // =========================================================================
+    // INIT & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      applyRoundedFavicon('https://i.ibb.co/1YJyp4XX/file-1829.jpg');
+      setupAvatarFallback('navAvatarImg', 'navAvatarFallback');
+      setupAvatarFallback('heroAvatarImg', 'heroAvatarFallback');
+
+      document.getElementById('statProjects').textContent = String(PROJECTS.length);
+      document.getElementById('statBots').textContent = String(PROJECTS.filter((p) => p.category === 'Telegram Bot').length);
+
+      renderCategoryFilters();
+      renderProjects();
+      renderChannels();
+      fetchPinnedGithubRepos(false);
+
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('copyProfileBtn').addEventListener('click', () => {
+        copyText('https://github.com/sazindux', 'Copied github.com/sazindux');
+      });
+
+      const searchInput = document.getElementById('projectSearch');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.search);
+        renderProjects();
+      });
+      clearBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        renderProjects();
+        searchInput.focus();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.category = 'All';
+        state.search = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        renderCategoryFilters();
+        renderProjects();
+      });
+
+      document.getElementById('refreshGithubBtn').addEventListener('click', () => {
+        fetchPinnedGithubRepos(true);
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('modalBackdrop').addEventListener('click', closeProjectModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedProjectId) {
+          closeProjectModal();
+        }
+      });
+
+      // Scroll reveal observer for clean section entrances
+      const revealEls = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Hairline top scroll progress bar
+      const progressBar = document.getElementById('scrollProgress');
+      const updateScrollProgress = () => {
+        if (!progressBar) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      };
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // Delegated pointer spotlight effect for cards
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
