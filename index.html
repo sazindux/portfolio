@@ -444,7 +444,7 @@
 
               <div class="mt-5 grid w-full grid-cols-3 divide-x divide-zinc-200 rounded-xl border border-zinc-200/80 bg-[#FAFAFA] py-3 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#09090B]/80">
                 <div class="px-2">
-                  <div id="statProjects" class="font-mono text-base font-semibold text-zinc-900 dark:text-white">13</div>
+                  <div id="statProjects" class="font-mono text-base font-semibold text-zinc-900 dark:text-white">14</div>
                   <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Projects</div>
                 </div>
                 <div class="px-2">
@@ -681,6 +681,19 @@
     // Every icon name below is verified for Lucide v0.460.0
     // =========================================================================
     const PROJECTS = [
+      {
+        id: 'promptkin',
+        name: 'Promptkin',
+        category: 'Web App',
+        badge: '15K+ Prompts',
+        tagline: 'Zero-dependency AI Prompt Library featuring 15,019+ curated prompts — with instant dictionary-encoded search, Grid/List/Compact views, and fast on-demand chunk loading.',
+        tags: ['AI Prompts', 'Vanilla JS', 'Cloudflare Pages', '15K+ Library'],
+        url: 'https://promptkin.pages.dev/',
+        repoUrl: 'https://github.com/sazindux/promptkin',
+        actionLabel: 'Open App',
+        actionIcon: 'external-link',
+        icon: 'book-open'
+      },
       {
         id: 'folio-md',
         name: 'Folio',
@@ -1130,6 +1143,16 @@
       primaryBtn.className = 'inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200';
       primaryBtn.innerHTML = `<i data-lucide="${p.actionIcon}" class="h-3.5 w-3.5"></i><span>${p.actionLabel}</span>`;
       actionsEl.appendChild(primaryBtn);
+
+      if (p.repoUrl) {
+        const repoBtn = document.createElement('a');
+        repoBtn.href = p.repoUrl;
+        repoBtn.target = '_blank';
+        repoBtn.rel = 'noopener noreferrer';
+        repoBtn.className = 'inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700';
+        repoBtn.innerHTML = '<i data-lucide="github" class="h-3.5 w-3.5"></i><span>GitHub</span>';
+        actionsEl.appendChild(repoBtn);
+      }
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
